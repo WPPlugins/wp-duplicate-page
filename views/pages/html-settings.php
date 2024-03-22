@@ -40,7 +40,7 @@ use NjtDuplicate\Helper\Utils;
 																	value="<?php echo esc_attr( $roleName ); ?>" 
 																	<?php
 																	if ( $role->has_cap( 'njt_duplicate_page' ) ) {
-																		echo esc_attr( 'checked="checked"' );
+																		echo 'checked="checked"';
 																	}
 																	?>
 																	 
@@ -79,7 +79,7 @@ use NjtDuplicate\Helper\Utils;
 																	value="<?php echo esc_attr( $postType->name ); ?>" 
 																	<?php
 																	if ( Utils::checkPostTypeDuplicate( $postType->name ) ) {
-																		echo esc_attr( 'checked="checked"' );
+																		echo 'checked="checked"';
 																	}
 																	?>
 																	 

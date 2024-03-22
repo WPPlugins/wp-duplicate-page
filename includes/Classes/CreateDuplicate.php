@@ -37,8 +37,6 @@ class CreateDuplicate {
 			}
 		}
 
-		$countPostDuplicate = ! empty( get_post_meta( $post->ID, 'njt_duplicate_count_duplicate', true ) ) ? (int) get_post_meta( $post->ID, 'njt_duplicate_count_duplicate', true ) : 0;
-
 		$newPost = array(
 			'menu_order'            => $post->menu_order,
 			'comment_status'        => $post->comment_status,
@@ -53,7 +51,7 @@ class CreateDuplicate {
 			'post_status'           => 'draft',
 			'post_title'            => $title,
 			'post_type'             => $post->post_type,
-			'post_name'             => $post->post_name . '-' . ( $countPostDuplicate + 1 ),
+			'post_name'             => $post->post_name,
 			'post_date'             => $post->post_date,
 			'post_date_gmt'         => get_gmt_from_date( $post->post_date ),
 		);
@@ -62,7 +60,6 @@ class CreateDuplicate {
 
 		// Duplicate postmeta, comment, attachment, children, taxonomies,
 		if ( 0 !== $newPostId && ! is_wp_error( $newPostId ) ) {
-			update_post_meta( $post->ID, 'njt_duplicate_count_duplicate', $countPostDuplicate + 1 );
 			$this->duplicateDetails( $newPostId, $post );
 		}
 

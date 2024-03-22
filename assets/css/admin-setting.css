@@ -41,17 +41,17 @@
     box-sizing: border-box;
 }
 .njt-duplicate-layout-primary {
-    margin: 80px 0 0 40px;
-    margin: 80px 0 0 var(--large-gap);
+    margin: 40px 0 0 40px;
+    margin: 40px 0 0 var(--large-gap);
 }
 @media (min-width: 961px) {
     .njt-duplicate-layout-primary {
-        margin-top: 100px;
+        margin-top: 40px;
     }
 }
 @media (max-width: 782px) {
     .njt-duplicate-layout-primary {
-        margin-top: 60px;
+        margin-top: 30px;
     }
 }
 .njt-duplicate-layout .njt-duplicate-layout-main {
@@ -64,19 +64,19 @@
     margin: 0 auto;
 }
 .njt-duplicate-settings .njt-duplicate-card {
-    margin-bottom: 24px;
+    margin-bottom: 50px;
     background: #fff;
     border-radius: 3px;
     box-shadow: 0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12);
     transition: box-shadow 0.2s cubic-bezier(0.4, 1, 0.4, 1);
 }
 .njt-duplicate-settings .njt-duplicate-card-header {
-    padding: 16px 24px;
+    padding: 5px 24px;
     border-bottom: 1px solid #e2e4e7;
 }
 .njt-duplicate-settings .njt-duplicate-card-title {
     font-size: 20px;
-    line-height: 28px;
+    line-height: 10px;
     font-weight: 400;
 }
 .njt-duplicate-settings .njt-duplicate-card-description {

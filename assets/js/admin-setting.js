@@ -1,4 +1,5 @@
 jQuery(document).ready(function($){
+  $( "#wpfooter #footer-thankyou" ).html(window.njt_duplicate_page.footerText);
   $( "#njt_duplicate_setting_form" ).submit(function(e) {
     e.preventDefault();
     jQuery(".njt-duplicate-button.is-primary").addClass("is-busy");
@@ -6,7 +7,6 @@ jQuery(document).ready(function($){
     var njtDuplicatePostTypes = [];
     var njtDuplicateTextLink = 'Duplicate';
     var formValue = $(this).serializeArray();
-    console.log(formValue);
     $.each(formValue, function(index, field) {
       if(field.name == 'njt_duplicate_roles[]') {
         njtDuplicateRoles.push(field.value);

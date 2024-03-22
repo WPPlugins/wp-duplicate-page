@@ -46,16 +46,23 @@ class Settings {
 	}
 
 	public function enqueueAdminScripts( $screenId ) {
-		if ( 'settings_page_njt-duplicate-settings' === $screenId ) {
-			$scriptId = $this->getPageId();
+		if ( $screenId === 'settings_page_njt-duplicate-settings' ) {
+			$scriptId   = $this->getPageId();
+			$footerText = sprintf(
+				/* translators: 1: Plugin Title, 2: Link to review */
+				__( 'Enjoyed %1$s? Please leave us a %2$s rating. We really appreciate your support!', 'njt_duplicate' ),
+				'<strong>' . esc_html__( 'WP Duplicate Page', 'njt_duplicate' ) . '</strong>',
+				'<a href="https://wordpress.org/support/plugin/wp-duplicate-page/reviews/?filter=5/#new-post/" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a>'
+			);
 			wp_enqueue_style( $scriptId, NJT_DUPLICATE_PLUGIN_URL . '/assets/css/admin-setting.css', array(), NJT_DUPLICATE_VERSION );
 			wp_enqueue_script( $scriptId, NJT_DUPLICATE_PLUGIN_URL . '/assets/js/admin-setting.js', array( 'jquery' ), NJT_DUPLICATE_VERSION, true );
 			wp_localize_script(
 				$scriptId,
 				'njt_duplicate_page',
 				array(
-					'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
-					'ajaxNonce' => wp_create_nonce( 'wp_rest' ),
+					'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
+					'ajaxNonce'  => wp_create_nonce( 'wp_rest' ),
+					'footerText' => $footerText,
 				)
 			);
 		}
@@ -68,13 +75,13 @@ class Settings {
 		return $this->pageId;
 	}
 
-	private function sanitizeTextOrArrayField( $arrayOrString ) {
+	function sanitizeTextOrArrayField( $arrayOrString ) {
 		if ( is_string( $arrayOrString ) ) {
 			$arrayOrString = sanitize_text_field( $arrayOrString );
 		} elseif ( is_array( $arrayOrString ) ) {
 			foreach ( $arrayOrString as $key => &$value ) {
 				if ( is_array( $value ) ) {
-					$value = $this->sanitizeTextOrArrayField( $value );
+					$value = sanitizeTextOrArrayField( $value );
 				} else {
 					$value = sanitize_text_field( $value );
 				}
@@ -83,7 +90,7 @@ class Settings {
 		return $arrayOrString;
 	}
 
-	public function saveSettings() {
+	function saveSettings() {
 		if ( ! isset( $_POST['njtDuplicateNonce'] ) || ! wp_verify_nonce( $_POST['njtDuplicateNonce'], 'wp_rest' ) ) {
 			return;
 		}
@@ -99,7 +106,7 @@ class Settings {
 		$roles              = $wp_roles->get_names();
 		$duplicateUserRoles = get_option( 'njt_duplicate_roles' );
 
-		if ( false === $duplicateUserRoles || '' === $duplicateUserRoles ) {
+		if ( $duplicateUserRoles == false || $duplicateUserRoles == '' ) {
 			$duplicateUserRoles = array();
 		}
 

@@ -25,15 +25,55 @@ class ButtonDuplicate {
 		$duplicatePostTypes = ( false === $duplicatePostTypes || empty( $duplicatePostTypes ) ) ? array() : $duplicatePostTypes;
 		add_filter( 'post_row_actions', array( $this, 'duplicateButtonLink' ), 10, 2 );
 		add_filter( 'page_row_actions', array( $this, 'duplicateButtonLink' ), 10, 2 );
+		foreach ( $duplicatePostTypes as $key => $value ) {
+			add_filter( "bulk_actions-edit-{$value}", array( $this, 'duplicateBulkLink' ), 100, 1 );
+			add_filter( "handle_bulk_actions-edit-{$value}", array( $this, 'duplicateBulkHandle' ), 100, 3 );
+		}
 
+	}
+
+	public function duplicateBulkLink( $bulkActions ) {
+		if ( Utils::isCurrentUserAllowedToCopy() ) {
+			$duplicateTextLink                            = get_option( 'njt_duplicate_text_link' ) == false || get_option( 'njt_duplicate_text_link' ) == '' ? 'Duplicate' : get_option( 'njt_duplicate_text_link' );
+			$bulkActions['wp_duplicate_page_bulk_action'] = esc_html( sprintf( __( '%s', 'njt_duplicate' ), $duplicateTextLink ) );
+		}
+		return $bulkActions;
+	}
+
+	public function duplicateBulkHandle( $redirect, $action, $postIds ) {
+		if ( 'wp_duplicate_page_bulk_action' === $action ) {
+			// Get the original post
+			$counter = 0;
+			if ( is_array( $postIds ) ) {
+				foreach ( $postIds as $postId ) {
+					$post = get_post( $postId );
+					// Copy the post and insert it
+					if ( isset( $post ) && null !== $post ) {
+						$postType        = $post->post_type;
+						$createDuplicate = CreateDuplicate::getInstance();
+						$newPostId       = $createDuplicate->createDuplicate( $post );
+						++$counter;
+
+					} else {
+						wp_die( esc_html__( 'Copy creation failed, could not find original:', 'njt_duplicate' ) . ' ' . htmlspecialchars( $postId ) );
+					}
+				}
+			}
+			return add_query_arg( 'bulk_cloned', $counter, $redirect );
+		}
+		return $redirect;
 	}
 
 	public function duplicateButtonLink( $actions, $post ) {
 		if ( Utils::isCurrentUserAllowedToCopy() && Utils::checkPostTypeDuplicate( $post->post_type ) ) {
 			$duplicateTextLink             = get_option( 'njt_duplicate_text_link' ) == false || get_option( 'njt_duplicate_text_link' ) == '' ? 'Duplicate' : get_option( 'njt_duplicate_text_link' );
-			$actions['njt_duplicate_page'] = '<a href="' . $this->getDuplicateLink( $post->ID ) . '">' .
-										  esc_html__( $duplicateTextLink, 'njt_duplicate' ) .
-										 '</a>';
+			$actions['njt_duplicate_page'] = sprintf(
+				'<a href="%s" rel="bookmark" aria-label="%s">%s</a>',
+				$this->getDuplicateLink( $post->ID ),
+				esc_attr( __( 'Duplicate', 'njt_duplicate' ) ),
+				/* translators: %s: Button Duplicate text. */
+				esc_html( sprintf( __( ' %s ', 'njt_duplicate' ), $duplicateTextLink ) )
+			);
 			return $actions;
 		}
 		return $actions;

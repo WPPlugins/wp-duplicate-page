@@ -4,8 +4,8 @@ Donate link: https://codecanyon.net/item/media-folders-manager-for-wordpress/217
 Tags: duplicate page, duplicate post, clone post, wordpress copy page, clone page
 Requires at least: 4.0
 Requires PHP: 5.3
-Tested up to: 6.2
-Stable tag: 1.3
+Tested up to: 6.3.1
+Stable tag: 1.4
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -80,14 +80,17 @@ Yes, it's completely free of charge. WP Duplicate Page comes with all features t
 
 == Changelog ==
 
-= 1.3- Jun 16, 2022 =
+= May 31, 2023 - Version 1.4 =
+- Added: Duplicate in Bulk actions
+
+= Jun 16, 2022 - Version 1.3 =
 - Fixed: Security issues
 
-= 1.2 - July 19, 2021 =
+= July 19, 2021 - Version 1.2 =
 - Fixed: Bug of duplicated slug
 
-= 1.1 =
+= Jun 2, 2021 - Version 1.1 =
 - Fixed: Duplicate media in library
 
-= 1.0 =
-- Release date: November 29, 2020
+=  November 29, 2020 - Version 1.0 =
+- Initial Release
