@@ -3,10 +3,10 @@
  * Plugin Name: WP Duplicate Page
  * Plugin URI: https://ninjateam.org
  * Description: Duplicate Posts, Pages and Custom Post Types.
- * Version: 1.4
- * Author: Ninja Team
+ * Version: 1.4.1
+ * Author: NinjaTeam
  * Author URI: https://ninjateam.org
- * Text Domain: njt_duplicate
+ * Text Domain: wp-duplicate-page
  * Domain Path: /i18n/languages/
  *
  * @package NjtDuplicate
@@ -16,9 +16,8 @@ namespace NjtDuplicate;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NJT_DUPLICATE_PREFIX', 'njt_duplicate' );
-define( 'NJT_DUPLICATE_VERSION', '1.4' );
-define( 'NJT_DUPLICATE_DOMAIN', 'njt-duplicate' );
+define( 'NJT_DUPLICATE_VERSION', '1.4.1' );
+define( 'NJT_DUPLICATE_DOMAIN', 'wp-duplicate-page' );
 
 define( 'NJT_DUPLICATE_PLUGIN_DIR', dirname( __FILE__ ) );
 define( 'NJT_DUPLICATE_PLUGIN_NAME', plugin_basename( __FILE__ ) );
@@ -32,7 +31,7 @@ spl_autoload_register(
 
 		$len = strlen( $prefix );
 		if ( strncmp( $prefix, $class, $len ) !== 0 ) { // does the class use the namespace prefix?
-			return; // no, move to the next registered autoloader
+			return; // no, move to the next registered auto loader
 		}
 
 		$relative_class_name = substr( $class, $len );

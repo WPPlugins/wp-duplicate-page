@@ -22,7 +22,7 @@ class CreateDuplicate {
 	public function createDuplicate( $post, $parentId = '' ) {
 
 		if ( ! Utils::checkPostTypeDuplicate( $post->post_type ) && 'attachment' !== $post->post_type ) {
-			wp_die( esc_html__( 'Copy features for this post type are not enabled in setting page', 'njt_duplicate' ) );
+			wp_die( esc_html__( 'Copy features for this post type are not enabled in setting page', 'wp-duplicate-page' ) );
 		}
 
 		$newPostAuthor   = wp_get_current_user();
@@ -33,7 +33,7 @@ class CreateDuplicate {
 			$title = trim( $post->post_title );
 			// empty title
 			if ( '' === $title ) {
-				$title = __( 'Untitled', 'njt_duplicate' );
+				$title = __( 'Untitled', 'wp-duplicate-page' );
 			}
 		}
 
@@ -72,6 +72,9 @@ class CreateDuplicate {
 		$this->copyChildrens( $newPostId, $post );
 		$this->copyComments( $newPostId, $post );
 		$this->copyTaxonomies( $newPostId, $post );
+		if ( 'shop_order' === $post->post_type ) {
+			$this->copyOrderDetails( $newPostId, $post );
+		}
 	}
 	// Duplicate post meta
 	private function copyPostMeta( $newPostId, $post ) {
@@ -162,5 +165,63 @@ class CreateDuplicate {
 				wp_set_object_terms( $newPostId, $terms, $taxonomy );
 			}
 		}
+	}
+	//Duplicate order details
+	private function copyOrderDetails( $newPostId, $post ) {
+		$order     = wc_get_order( $post->ID );
+		$copyOrder = wc_get_order( $newPostId );
+		foreach ( $order->get_items() as $item ) {
+			$products = wc_get_product( $item->get_product_id() );
+			$quantity = $item->get_quantity();
+			$copyOrder->add_product( $products, $quantity );
+		}
+
+		$orderMetaFields = array(
+			'customer_id',
+			'billing_first_name',
+			'billing_last_name',
+			'billing_company',
+			'billing_address_1',
+			'billing_address_2',
+			'billing_city',
+			'billing_state',
+			'billing_postcode',
+			'billing_country',
+			'billing_email',
+			'billing_phone',
+			'shipping_first_name',
+			'shipping_last_name',
+			'shipping_company',
+			'shipping_address_1',
+			'shipping_address_2',
+			'shipping_city',
+			'shipping_state',
+			'shipping_postcode',
+			'shipping_country',
+		);
+		foreach ( $orderMetaFields as $metaField ) {
+			$setMetaFunction = "set_{$metaField}";
+			$getMetaFunction = "get_{$metaField}";
+			$copyOrder->$setMetaFunction( $order->$getMetaFunction() );
+		}
+
+		$orderTax      = $order->get_items( 'tax' );
+		$orderShipping = $order->get_items( 'shipping' );
+		$orderFee      = $order->get_items( 'fee' );
+		$orderCoupon   = $order->get_items( 'coupon' );
+		foreach ( $orderTax as $tax ) {
+			$copyOrder->add_item( $tax );
+		}
+		foreach ( $orderShipping as $shipping ) {
+			$copyOrder->add_item( $shipping );
+		}
+		foreach ( $orderFee as $fee ) {
+			$copyOrder->add_item( $fee );
+		}
+		foreach ( $orderCoupon as $coupon ) {
+			$copyOrder->add_item( $coupon );
+		}
+		$copyOrder->calculate_totals();
+		$copyOrder->save();
 	}
 }

@@ -13,13 +13,13 @@ use NjtDuplicate\Helper\Utils;
 								<div class="njt-duplicate-card-header">
 									<div class="njt-duplicate-card-title-wrapper">
 										<h3 class="njt-duplicate-card-title njt-duplicate-card-header-item">
-											<?php echo esc_html( __( 'Duplicate Page Settings', 'njt_duplicate' ) ); ?>
+											<?php echo esc_html( __( 'Duplicate Page Settings', 'wp-duplicate-page' ) ); ?>
 										</h3>
 									</div>
 								</div>
 								<div class="njt-duplicate-card-body"> 
 									<div class="njt-duplicate-control">
-										<label class="njt-duplicate-base-control-label" for="inspector-select-control-2"><?php echo esc_html( __( 'Allowed User Roles', 'njt_duplicate' ) ); ?></label>
+										<label class="njt-duplicate-base-control-label" for="inspector-select-control-2"><?php echo esc_html( __( 'Allowed User Roles', 'wp-duplicate-page' ) ); ?></label>
 										<div>
 											<?php
 											global $wp_roles;
@@ -59,7 +59,7 @@ use NjtDuplicate\Helper\Utils;
 										</div>
 									</div>
 									<div class="njt-duplicate-control">
-										<label class="njt-duplicate-base-control-label" for="inspector-select-control-2"><?php echo esc_html( __( 'Allowed Post Types', 'njt_duplicate' ) ); ?></label>
+										<label class="njt-duplicate-base-control-label" for="inspector-select-control-2"><?php echo esc_html( __( 'Allowed Post Types', 'wp-duplicate-page' ) ); ?></label>
 										<div>
 											<?php
 											$postTypes = get_post_types( array( 'show_ui' => true ), 'objects' );
@@ -95,20 +95,20 @@ use NjtDuplicate\Helper\Utils;
 										</div>
 									</div>
 									<div class="njt-duplicate-control">
-										<label class="njt-duplicate-base-control-label njt-duplicate-text" for="inspector-select-control-text"><?php echo esc_html( __( 'Duplicate Page Link Text', 'njt_duplicate' ) ); ?></label>
+										<label class="njt-duplicate-base-control-label njt-duplicate-text" for="inspector-select-control-text"><?php echo esc_html( __( 'Duplicate Page Link Text', 'wp-duplicate-page' ) ); ?></label>
 										<div class="njt-duplicate-base-control">
 											<div class="njt-duplicate-base-control-field">
 												<?php $duplicateTextLink = get_option( 'njt_duplicate_text_link' ) == false || get_option( 'njt_duplicate_text_link' ) == '' ? 'Duplicate' : get_option( 'njt_duplicate_text_link' ); ?>
 												<input name="njt_duplicate_text_link"  class="njt-duplicate-text-control-input" type="text" id="inspector-text-control-2" value="<?php echo esc_attr( $duplicateTextLink ); ?>">
 											</div>
-											<p id="inspector-text-control-2-help" class="njt-duplicate-base-control-help"><?php echo esc_html( __( 'Text for duplicate page link. Default: ', 'njt_duplicate' ) ); ?><span class="njt-duplicate-default-text"><?php echo esc_html( __( 'Duplicate', 'njt_duplicate' ) ); ?></span></p>
+											<p id="inspector-text-control-2-help" class="njt-duplicate-base-control-help"><?php echo esc_html( __( 'Text for duplicate page link. Default: ', 'wp-duplicate-page' ) ); ?><span class="njt-duplicate-default-text"><?php echo esc_html( __( 'Duplicate', 'wp-duplicate-page' ) ); ?></span></p>
 										</div>
 									</div>
 									<p class="submit">
 										<input 
 											type="submit" 
 											class="njt-duplicate-button is-primary"
-											value="<?php esc_html_e( 'Save changes', 'njt_duplicate' ); ?>" 
+											value="<?php esc_html_e( 'Save changes', 'wp-duplicate-page' ); ?>" 
 										/>
 									</p>
 								</div>

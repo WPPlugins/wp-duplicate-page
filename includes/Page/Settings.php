@@ -31,7 +31,7 @@ class Settings {
 	}
 
 	public function settingsMenu() {
-		add_submenu_page( 'options-general.php', __( 'Duplicate Page Settings', 'njt_duplicate' ), __( 'Duplicate Page', 'njt_duplicate' ), 'manage_options', $this->getPageId(), array( $this, 'settingsPage' ) );
+		add_submenu_page( 'options-general.php', __( 'Duplicate Page Settings', 'wp-duplicate-page' ), __( 'Duplicate Page', 'wp-duplicate-page' ), 'manage_options', $this->getPageId(), array( $this, 'settingsPage' ) );
 	}
 
 	public function settingsPage() {
@@ -40,18 +40,18 @@ class Settings {
 	}
 	public function addActionLinks( $links ) {
 		$settingsLinks = array(
-			'<a href="' . admin_url( 'options-general.php?page=' . $this->getPageId() ) . '">Settings</a>',
+			'<a href="' . admin_url( 'options-general.php?page=' . $this->getPageId() ) . '">' . __( 'Settings', 'wp-duplicate-page' ) . '</a>',
 		);
 		return array_merge( $settingsLinks, $links );
 	}
 
 	public function enqueueAdminScripts( $screenId ) {
-		if ( $screenId === 'settings_page_njt-duplicate-settings' ) {
+		if ( $screenId === 'settings_page_wp-duplicate-page-settings' ) {
 			$scriptId   = $this->getPageId();
 			$footerText = sprintf(
 				/* translators: 1: Plugin Title, 2: Link to review */
-				__( 'Enjoyed %1$s? Please leave us a %2$s rating. We really appreciate your support!', 'njt_duplicate' ),
-				'<strong>' . esc_html__( 'WP Duplicate Page', 'njt_duplicate' ) . '</strong>',
+				__( 'Enjoyed %1$s? Please leave us a %2$s rating. We really appreciate your support!', 'wp-duplicate-page' ),
+				'<strong>' . esc_html__( 'WP Duplicate Page', 'wp-duplicate-page' ) . '</strong>',
 				'<a href="https://wordpress.org/support/plugin/wp-duplicate-page/reviews/?filter=5/#new-post/" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a>'
 			);
 			wp_enqueue_style( $scriptId, NJT_DUPLICATE_PLUGIN_URL . '/assets/css/admin-setting.css', array(), NJT_DUPLICATE_VERSION );

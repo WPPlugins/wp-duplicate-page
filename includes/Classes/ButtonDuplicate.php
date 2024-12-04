@@ -35,7 +35,7 @@ class ButtonDuplicate {
 	public function duplicateBulkLink( $bulkActions ) {
 		if ( Utils::isCurrentUserAllowedToCopy() ) {
 			$duplicateTextLink                            = get_option( 'njt_duplicate_text_link' ) == false || get_option( 'njt_duplicate_text_link' ) == '' ? 'Duplicate' : get_option( 'njt_duplicate_text_link' );
-			$bulkActions['wp_duplicate_page_bulk_action'] = esc_html( sprintf( __( '%s', 'njt_duplicate' ), $duplicateTextLink ) );
+			$bulkActions['wp_duplicate_page_bulk_action'] = esc_html( sprintf( __( '%s', 'wp-duplicate-page' ), $duplicateTextLink ) );
 		}
 		return $bulkActions;
 	}
@@ -55,7 +55,7 @@ class ButtonDuplicate {
 						++$counter;
 
 					} else {
-						wp_die( esc_html__( 'Copy creation failed, could not find original:', 'njt_duplicate' ) . ' ' . htmlspecialchars( $postId ) );
+						wp_die( esc_html__( 'Copy creation failed, could not find original:', 'wp-duplicate-page' ) . ' ' . htmlspecialchars( $postId ) );
 					}
 				}
 			}
@@ -70,9 +70,9 @@ class ButtonDuplicate {
 			$actions['njt_duplicate_page'] = sprintf(
 				'<a href="%s" rel="bookmark" aria-label="%s">%s</a>',
 				$this->getDuplicateLink( $post->ID ),
-				esc_attr( __( 'Duplicate', 'njt_duplicate' ) ),
+				esc_attr( __( 'Duplicate', 'wp-duplicate-page' ) ),
 				/* translators: %s: Button Duplicate text. */
-				esc_html( sprintf( __( ' %s ', 'njt_duplicate' ), $duplicateTextLink ) )
+				esc_html( sprintf( __( ' %s ', 'wp-duplicate-page' ), $duplicateTextLink ) )
 			);
 			return $actions;
 		}
@@ -107,11 +107,11 @@ class ButtonDuplicate {
 	public function duplicateNewPageAction() {
 
 		if ( ! Utils::isCurrentUserAllowedToCopy() ) {
-			wp_die( esc_html__( 'Current user is not allowed to duplicate .', 'njt_duplicate' ) );
+			wp_die( esc_html__( 'Current user is not allowed to duplicate .', 'wp-duplicate-page' ) );
 		}
 
 		if ( ! ( isset( $_GET['post'] ) || isset( $_POST['post'] ) || ( isset( $_REQUEST['action'] ) && 'njt_duplicate_page_save_as_new_post' === $_REQUEST['action'] ) ) ) {
-			wp_die( esc_html__( 'No post to duplicate!', 'njt_duplicate' ) );
+			wp_die( esc_html__( 'No post to duplicate!', 'wp-duplicate-page' ) );
 		}
 
 		// Get the original post
@@ -147,7 +147,7 @@ class ButtonDuplicate {
 			exit;
 
 		} else {
-			wp_die( esc_html__( 'Copy creation failed, could not find original:', 'njt_duplicate' ) . ' ' . htmlspecialchars( $postId ) );
+			wp_die( esc_html__( 'Copy creation failed, could not find original:', 'wp-duplicate-page' ) . ' ' . htmlspecialchars( $postId ) );
 		}
 	}
 

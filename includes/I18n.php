@@ -12,8 +12,8 @@ class I18n {
 		} else {
 			$locale = is_admin() ? get_user_locale() : get_locale();
 		}
-		unload_textdomain( 'njt_duplicate' );
-		load_textdomain( 'njt_duplicate', NJT_DUPLICATE_PLUGIN_PATH . '/i18n/languages/njt_duplicate-' . $locale . '.mo' );
-		load_plugin_textdomain( 'njt_duplicate', false, NJT_DUPLICATE_PLUGIN_PATH . '/i18n/languages/' );
+		unload_textdomain( 'wp-duplicate-page' );
+		load_textdomain( 'wp-duplicate-page', NJT_DUPLICATE_PLUGIN_PATH . '/i18n/languages/' . $locale . '.mo' );
+		load_plugin_textdomain( 'wp-duplicate-page', false, NJT_DUPLICATE_PLUGIN_PATH . '/i18n/languages/' );
 	}
 }
