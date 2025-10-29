@@ -98,10 +98,12 @@ class Settings {
 		$roles     = isset( $_POST['njtDuplicateRoles'] ) ? $this->sanitizeTextOrArrayField( (array) $_POST['njtDuplicateRoles'] ) : array();
 		$postTypes = isset( $_POST['njtDuplicatePostTypes'] ) ? $this->sanitizeTextOrArrayField( (array) $_POST['njtDuplicatePostTypes'] ) : array();
 		$textLink  = isset( $_POST['njtDuplicateTextLink'] ) ? $this->sanitizeTextOrArrayField( $_POST['njtDuplicateTextLink'] ) : '';
+		$redirect  = isset( $_POST['njtDuplicateRedirect'] ) ? $this->sanitizeTextOrArrayField( $_POST['njtDuplicateRedirect'] ) : '1';
 
 		update_option( 'njt_duplicate_roles', $roles );
 		update_option( 'njt_duplicate_post_types', $postTypes );
 		update_option( 'njt_duplicate_text_link', $textLink );
+		update_option( 'njt_duplicate_redirect', $redirect );
 		global $wp_roles;
 		$roles              = $wp_roles->get_names();
 		$duplicateUserRoles = get_option( 'njt_duplicate_roles' );

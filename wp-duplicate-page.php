@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name: WP Duplicate Page
- * Plugin URI: https://ninjateam.org/wp-duplicate-page/
+ * Plugin URI: https://ninjateam.org
  * Description: Duplicate Posts, Pages and Custom Post Types.
- * Version: 1.6
+ * Version: 1.7
  * Author: NinjaTeam
  * Author URI: https://ninjateam.org
  * Text Domain: wp-duplicate-page
@@ -16,7 +16,7 @@ namespace NjtDuplicate;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NJT_DUPLICATE_VERSION', '1.6' );
+define( 'NJT_DUPLICATE_VERSION', '1.7' );
 define( 'NJT_DUPLICATE_DOMAIN', 'wp-duplicate-page' );
 
 define( 'NJT_DUPLICATE_PLUGIN_DIR', __DIR__ );

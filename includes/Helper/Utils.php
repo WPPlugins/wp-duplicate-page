@@ -16,5 +16,16 @@ class Utils {
 		}
 		return in_array( $postType, $duplicatePostTypes );
 	}
-}
 
+	//Not duplicate meta key
+	public static function excludeMetaKey( $key ) {
+		$exclude_meta_key = apply_filters(
+			'wp_duplicate_page_exclude_meta_key',
+			array(
+				'_order_number',
+			)
+		);
+
+		return in_array( $key, $exclude_meta_key );
+	}
+}

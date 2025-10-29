@@ -54,7 +54,8 @@ class ButtonDuplicate {
 	public function duplicateBulkHandle( $redirect, $action, $postIds ) {
 		if ( 'wp_duplicate_page_bulk_action' === $action ) {
 			// Get the original post
-			$counter = 0;
+			$counter       = 0;
+			$lastNewPostId = null;
 			if ( is_array( $postIds ) ) {
 				foreach ( $postIds as $postId ) {
 					$post = get_post( $postId );
@@ -63,6 +64,7 @@ class ButtonDuplicate {
 						$postType        = $post->post_type;
 						$createDuplicate = CreateDuplicate::getInstance();
 						$newPostId       = $createDuplicate->createDuplicate( $post );
+						$lastNewPostId   = $newPostId; // Store the last created post ID
 						++$counter;
 
 					} else {
@@ -70,6 +72,18 @@ class ButtonDuplicate {
 					}
 				}
 			}
+
+			// Check if redirect to edit page is enabled and we have a last created post
+			$redirectToEdit = get_option( 'njt_duplicate_redirect', true );
+			if ( $redirectToEdit && $lastNewPostId && $counter === 1 ) {
+				// Only redirect to edit page if we duplicated exactly one item
+				$editUrl = get_edit_post_link( $lastNewPostId, 'raw' );
+				if ( $editUrl ) {
+					wp_safe_redirect( $editUrl );
+					exit;
+				}
+			}
+
 			return add_query_arg( 'bulk_cloned', $counter, $redirect );
 		}
 		return $redirect;
@@ -77,19 +91,33 @@ class ButtonDuplicate {
 
 	public function duplicateBulkHandleHPOS( $redirect, $action, $ids ) {
 		if ( 'wp_duplicate_page_bulk_action' === $action ) {
-			$counter = 0;
+			$counter        = 0;
+			$lastNewOrderId = null;
 			if ( is_array( $ids ) ) {
 				foreach ( $ids as $orderId ) {
 					$order = wc_get_order( $orderId );
 					if ( ! empty( $order ) ) {
 						$createDuplicate = CreateDuplicate::getInstance();
 						$newOrderId      = $createDuplicate->createDuplicateOrderHPOS( $order );
+						$lastNewOrderId  = $newOrderId; // Store the last created order ID
 						++$counter;
 					} else {
 						wp_die( esc_html__( 'Copy creation failed, could not find original:', 'wp-duplicate-page' ) . ' ' . htmlspecialchars( $orderId ) );
 					}
 				}
 			}
+
+			// Check if redirect to edit page is enabled and we have a last created order
+			$redirectToEdit = get_option( 'njt_duplicate_redirect', true );
+			if ( $redirectToEdit && $lastNewOrderId && $counter === 1 ) {
+				// Only redirect to edit page if we duplicated exactly one item
+				$editUrl = get_edit_post_link( $lastNewOrderId, 'raw' );
+				if ( $editUrl ) {
+					wp_safe_redirect( $editUrl );
+					exit;
+				}
+			}
+
 			return add_query_arg( 'bulk_cloned', $counter, $redirect );
 		}
 		return $redirect;
@@ -157,7 +185,21 @@ class ButtonDuplicate {
 			$postType        = $post->post_type;
 			$createDuplicate = CreateDuplicate::getInstance();
 			$newPostId       = $createDuplicate->createDuplicate( $post );
-			$redirect        = wp_get_referer();
+
+			// Check if redirect to edit page is enabled
+			$redirectToEdit = get_option( 'njt_duplicate_redirect', true );
+
+			if ( $redirectToEdit && $newPostId ) {
+				// Redirect to the edit page of the newly created duplicate
+				$editUrl = get_edit_post_link( $newPostId, 'raw' );
+				if ( $editUrl ) {
+					wp_safe_redirect( $editUrl );
+					exit;
+				}
+			}
+
+			// Fallback to original redirect logic if redirect to edit is disabled or failed
+			$redirect = wp_get_referer();
 			if ( ! $redirect ||
 				strpos( $redirect, 'post.php' ) !== false ||
 				strpos( $redirect, 'post-new.php' ) !== false ) {

@@ -104,6 +104,35 @@ use NjtDuplicate\Helper\Utils;
 											<p id="inspector-text-control-2-help" class="njt-duplicate-base-control-help"><?php echo esc_html( __( 'Text for duplicate page link. Default: ', 'wp-duplicate-page' ) ); ?><span class="njt-duplicate-default-text"><?php echo esc_html( __( 'Duplicate', 'wp-duplicate-page' ) ); ?></span></p>
 										</div>
 									</div>
+
+									<?php /* Layout for redirect edit page after duplicate */ ?>
+									<div class="njt-duplicate-control">
+										<label class="njt-duplicate-base-control-label"><?php echo esc_html( __( 'Redirect After Duplicate', 'wp-duplicate-page' ) ); ?></label>
+										<div class="njt-duplicate-base-control">
+											<div class="njt-duplicate-base-control-field">
+												<div class="njt-duplicate-toggle-control">
+													<input
+														type="checkbox"
+														id="njt-duplicate-redirect-toggle"
+														name="njt_duplicate_redirect"
+														class="njt-duplicate-toggle-control-input"
+														value="1"
+														<?php
+														$redirectEnabled = get_option( 'njt_duplicate_redirect', true );
+														if ( $redirectEnabled ) {
+															echo 'checked="checked"';
+														}
+														?>
+													/>
+													<label for="njt-duplicate-redirect-toggle" class="njt-duplicate-toggle-control-label">
+														<span class="njt-duplicate-toggle-control-switch"></span>
+													</label>
+												</div>
+											</div>
+											<p class="njt-duplicate-base-control-help"><?php echo esc_html( __( 'Redirect to the edit page after duplicating a post/page.', 'wp-duplicate-page' ) ); ?></p>
+										</div>
+									</div>
+									
 									<p class="submit">
 										<input 
 											type="submit" 
