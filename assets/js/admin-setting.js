@@ -1,12 +1,11 @@
 jQuery(document).ready(function ($) {
-  $("#wpfooter #footer-thankyou").html(window.njt_duplicate_page.footerText);
   $("#njt_duplicate_setting_form").submit(function (e) {
     e.preventDefault();
     jQuery(".njt-duplicate-button.is-primary").addClass("is-busy");
     var njtDuplicateRoles = [];
     var njtDuplicatePostTypes = [];
     var njtDuplicateTextLink = "Duplicate";
-    var njtDuplicateRedirect = "0";
+    var njtDuplicateInEditor = "0";
     var formValue = $(this).serializeArray();
     $.each(formValue, function (index, field) {
       if (field.name == "njt_duplicate_roles[]") {
@@ -18,8 +17,8 @@ jQuery(document).ready(function ($) {
       if (field.name == "njt_duplicate_text_link") {
         njtDuplicateTextLink = field.value;
       }
-      if (field.name == "njt_duplicate_redirect") {
-        njtDuplicateRedirect = field.value;
+      if (field.name == "njt_duplicate_in_editor") {
+        njtDuplicateInEditor = field.value;
       }
     });
 
@@ -32,7 +31,7 @@ jQuery(document).ready(function ($) {
         njtDuplicateRoles: njtDuplicateRoles,
         njtDuplicatePostTypes: njtDuplicatePostTypes,
         njtDuplicateTextLink: njtDuplicateTextLink,
-        njtDuplicateRedirect: njtDuplicateRedirect,
+        njtDuplicateInEditor: njtDuplicateInEditor,
       },
       error: function () {
         njtDuplicateNotification("Errors", "njt-duplicate-layout");
@@ -42,6 +41,45 @@ jQuery(document).ready(function ($) {
         njtDuplicateNotification("Settings saved.", "njt-duplicate-layout");
         jQuery(".njt-duplicate-button.is-primary").removeClass("is-busy");
       },
+    });
+  });
+  $(".njt-duplicate-footer-review-text-link").click(function () {
+    $.ajax({
+      url: window.njt_duplicate_page.ajaxUrl,
+      type: "POST",
+      data: {
+        action: "njt_duplicate_page_track_review",
+        njtDuplicateNonce: window.njt_duplicate_page.ajaxNonce,
+      },
+    });
+    $(".njt-duplicate-footer-not-reviewed-text").hide();
+    $(".njt-duplicate-footer-reviewed-text").show();
+  });
+
+  // Tooltip functionality
+  $(".njt-duplicate-header-link[data-tooltip-content]").each(function () {
+    var $link = $(this);
+    var tooltipContent = $link.attr("data-tooltip-content");
+    var tooltipPlace = $link.attr("data-tooltip-place") || "bottom";
+
+    // Create tooltip element
+    var $tooltip = $(
+      '<div class="njt-duplicate-tooltip" data-place="' +
+        tooltipPlace +
+        '">' +
+        tooltipContent +
+        "</div>"
+    );
+    $link.append($tooltip);
+
+    // Show tooltip on hover
+    $link.on("mouseenter", function () {
+      $tooltip.addClass("show");
+    });
+
+    // Hide tooltip on mouse leave
+    $link.on("mouseleave", function () {
+      $tooltip.removeClass("show");
     });
   });
 });
