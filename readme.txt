@@ -1,11 +1,11 @@
  === WP Duplicate Page ===
 Contributors: ninjateam
 Donate link: https://ninjateam.org/wp-duplicate-page/
-Tags: duplicate page, duplicate post, clone post, wordpress copy page, clone page
+Tags: duplicate page, duplicate post, clone post, clone page, backup
 Requires at least: 4.0
 Requires PHP: 5.3
-Tested up to: 6.8
-Stable tag: 1.8
+Tested up to: 7.0
+Stable tag: 1.8.1
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -63,6 +63,13 @@ Absolutely! WP Duplicate Page doesn't collect or store any personal information.
 = Can I duplicate custom post types? =
 Yes, you can. In addition to pages, you can clone blocks, products, orders, coupons, templates, and so on.
 
+= I'm building a store for international customers. Can I duplicate products for different regions? =
+WP Duplicate Page can help you create region-specific product pages. But for showing prices in local currencies automatically, you'll need a currency plugin. [YayCurrency - WooCommerce Multi-Currency Switcher](https://yaycommerce.com/yaycurrency-woocommerce-multi-currency-switcher/?utm_source=wp-org&utm_medium=wp-duplicate-page) auto-detects the visitor's country and displays the right currency. It'll reduce checkout friction and cart abandonment for international shoppers.
+
+= Can I clone an HTML template? =
+WP Duplicate Page clones the content of any page or post. So if you've built a page using an HTML block or a custom HTML template via your page builder, duplicating it will copy all of that markup as-is. It's a quick way to reuse a carefully structured layout without rebuilding it from scratch.
+That said, if you're specifically looking to clone and customize WooCommerce email templates (the HTML emails sent to customers on order confirmation, shipping, etc.), that's outside the scope of WP Duplicate Page. In this case, [YayMail](https://yaycommerce.com/yaymail-woocommerce-email-customizer/?utm_source=wp-org&utm_medium=wp-duplicate-page) handles that as it gives you a drag-and-drop builder to design and manage the library of email templates visually.
+
 = Is WP Duplicate Page free? =
 Yes, it's completely free of charge. WP Duplicate Page comes with all the features listed in the description above.
 
@@ -78,6 +85,9 @@ Yes, it's completely free of charge. WP Duplicate Page comes with all the featur
 
 
 == Changelog ==
+
+= Jan 05, 2026 - Version 1.8.1 =
+- Improved: Security
 
 = Nov 13, 2025 - Version 1.8 =
 - Added: Duplicate button in Editor

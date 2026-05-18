@@ -53,6 +53,9 @@ class ButtonDuplicate {
 
 	public function duplicateBulkHandle( $redirect, $action, $postIds ) {
 		if ( 'wp_duplicate_page_bulk_action' === $action ) {
+			if ( ! Utils::isCurrentUserAllowedToCopy() ) {
+				return $redirect;
+			}
 			// Get the original post
 			$counter = 0;
 			if ( is_array( $postIds ) ) {
@@ -78,6 +81,9 @@ class ButtonDuplicate {
 
 	public function duplicateBulkHandleHPOS( $redirect, $action, $ids ) {
 		if ( 'wp_duplicate_page_bulk_action' === $action ) {
+			if ( ! Utils::isCurrentUserAllowedToCopy() ) {
+				return $redirect;
+			}
 			$counter = 0;
 			if ( is_array( $ids ) ) {
 				foreach ( $ids as $orderId ) {
