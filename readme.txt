@@ -5,10 +5,9 @@ Tags: duplicate page, duplicate post, clone post, clone page, backup
 Requires at least: 4.0
 Requires PHP: 5.3
 Tested up to: 7.0
-Stable tag: 1.8.1
+Stable tag: 1.8.2
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
-
 
 == Description ==
 **Clone WordPress page, post, custom post types**
@@ -39,7 +38,6 @@ Like this plugin? Check out **[FileBird](https://1.envato.market/qb0Vb)** - anot
 - Copy to a new draft with selected elements
 - Keep a standard template of page/post
 
-
 ###🎉 Supported Themes and Plugins
 
 We have done extra work to ensure compatibility with all themes, page builders, and major plugins.
@@ -51,9 +49,9 @@ You can always reach us at [Ninja Team Support Center](http://ninjateam.org/supp
 
 ###♥️ Like this WP Duplicate Page Plugin?
 
-- Check out our [Contact Form 7 extensions](https://1.envato.market/Form-Plugins) 💌
-
-- Try out the #1 free [WordPress booking form plugin](https://wordpress.org/plugins/bookster/) 🌐
+- Explore [FileBird Cloud addon](https://ninjateam.org/downloads/filebird-cloud-integration-dropbox-and-google-drive/) to connect WordPress media library to Dropbox and Google Drive
+- Check out our [Contact Form 7 extensions](https://1.envato.market/Form-Plugins) 
+- Try the #1 free [WordPress booking system plugin](https://wordpress.org/plugins/bookster/) 🌐
 
 == Frequently Asked Questions ==
 
@@ -61,10 +59,7 @@ You can always reach us at [Ninja Team Support Center](http://ninjateam.org/supp
 Absolutely! WP Duplicate Page doesn't collect or store any personal information. So rest assured.
 
 = Can I duplicate custom post types? =
-Yes, you can. In addition to pages, you can clone blocks, products, orders, coupons, templates, and so on.
-
-= I'm building a store for international customers. Can I duplicate products for different regions? =
-WP Duplicate Page can help you create region-specific product pages. But for showing prices in local currencies automatically, you'll need a currency plugin. [YayCurrency - WooCommerce Multi-Currency Switcher](https://yaycommerce.com/yaycurrency-woocommerce-multi-currency-switcher/?utm_source=wp-org&utm_medium=wp-duplicate-page) auto-detects the visitor's country and displays the right currency. It'll reduce checkout friction and cart abandonment for international shoppers.
+Yes, you can. In addition to pages, you can clone document galleries, popups, orders, WooCommerce coupons, templates, and so on.
 
 = Can I clone an HTML template? =
 WP Duplicate Page clones the content of any page or post. So if you've built a page using an HTML block or a custom HTML template via your page builder, duplicating it will copy all of that markup as-is. It's a quick way to reuse a carefully structured layout without rebuilding it from scratch.
@@ -72,7 +67,6 @@ That said, if you're specifically looking to clone and customize WooCommerce ema
 
 = Is WP Duplicate Page free? =
 Yes, it's completely free of charge. WP Duplicate Page comes with all the features listed in the description above.
-
 
 == Installation ==
 1. Upload the entire plugin folder to the '/wp-content/plugins/' directory.
@@ -83,8 +77,11 @@ Yes, it's completely free of charge. WP Duplicate Page comes with all the featur
 1. WP Duplicate Page Settings
 2. Duplicate button
 
-
 == Changelog ==
+
+= May 21, 2026 - Version 1.8.2 =
+- Improved: Duplicate post gets a new unique slug as original-slug-copy
+- Improved: Tested up to WP 7.0
 
 = Jan 05, 2026 - Version 1.8.1 =
 - Improved: Security
